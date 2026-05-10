@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediGuía – Asistente Inteligente de Salud para Adultos Mayores</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A2342;
+    --teal: #1A7F6E;
+    --teal-light: #2BA88F;
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF6;
+    --gold: #C9A84C;
+    --soft-blue: #E8F4F8;
+    --text: #1C2B3A;
+    --muted: #6B7E8F;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,35,66,0.08);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--navy);
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--teal); }
+  .logo-icon {
+    width: 34px; height: 34px; background: var(--teal);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 18px; height: 18px; fill: white; }
+  .nav-cta {
+    background: var(--teal); color: white; padding: 10px 22px;
+    border-radius: 50px; font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; transition: background 0.2s, transform 0.2s;
+    border: none; cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,127,110,0.1); color: var(--teal);
+    border: 1px solid rgba(26,127,110,0.2);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.4);} }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 700; line-height: 1.12;
+    color: var(--navy); letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero p {
+    font-size: 1.05rem; line-height: 1.7; color: var(--muted);
+    max-width: 480px; margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: white;
+    padding: 14px 28px; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 500; text-decoration: none;
+    transition: all 0.25s; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--teal); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,127,110,0.3); }
+  .btn-secondary {
+    color: var(--navy); font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 10px; }
+
+  /* Phone mockup */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center; position: relative;
+  }
+  .phone-wrap {
+    position: relative; animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+  .phone {
+    width: 240px; height: 480px;
+    background: var(--navy);
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow: 0 40px 80px rgba(10,35,66,0.3), 0 0 0 1px rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .phone-screen {
+    background: var(--cream);
+    border-radius: 26px; height: 100%; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .phone-top {
+    background: var(--teal); padding: 16px 16px 12px;
+    color: white;
+  }
+  .phone-top-label { font-size: 0.55rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.06em; }
+  .phone-top h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; margin-top: 2px; }
+  .phone-date { font-size: 0.6rem; opacity: 0.75; margin-top: 2px; }
+  .phone-body { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .pill-card {
+    background: white; border-radius: 12px; padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .pill-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+  }
+  .pill-info { flex: 1; }
+  .pill-name { font-size: 0.65rem; font-weight: 600; color: var(--navy); }
+  .pill-time { font-size: 0.58rem; color: var(--muted); margin-top: 1px; }
+  .pill-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+  }
+  .done { background: #E8F5F0; }
+  .pending { background: #FFF3E0; }
+  .phone-progress { margin-top: auto; }
+  .progress-label { font-size: 0.58rem; color: var(--muted); margin-bottom: 4px; }
+  .progress-bar { height: 6px; background: #E8EDF2; border-radius: 3px; }
+  .progress-fill { height: 100%; width: 66%; background: var(--teal); border-radius: 3px; }
+
+  .glow-ring {
+    position: absolute; inset: -30px;
+    border-radius: 50%; border: 2px solid rgba(26,127,110,0.15);
+    animation: spin 12s linear infinite;
+  }
+  @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  .stat-bubble {
+    position: absolute; background: white; border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    font-size: 0.7rem;
+  }
+  .stat-bubble.top { top: 30px; right: -20px; }
+  .stat-bubble.bottom { bottom: 60px; left: -30px; }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); }
+  .stat-lbl { color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 96px 40px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; color: var(--navy);
+    letter-spacing: -0.03em; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 520px; }
+
+  /* ── FEATURES ── */
+  .features-bg { background: var(--navy); color: white; }
+  .features-bg .section-tag { color: var(--teal-light); }
+  .features-bg .section-title { color: white; }
+  .features-bg .section-sub { color: rgba(255,255,255,0.6); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .feat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 32px 28px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .feat-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-4px); }
+  .feat-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(26,127,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 20px;
+  }
+  .feat-card h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 600; color: white; margin-bottom: 10px; }
+  .feat-card p { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; }
+  .step { text-align: center; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(26,127,110,0.1); color: var(--teal);
+    font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px; border: 2px solid rgba(26,127,110,0.2);
+  }
+  .step h4 { font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+  .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── SOCIAL PROOF ── */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .testi-card {
+    background: white; border-radius: 20px; padding: 28px 24px;
+    border: 1px solid rgba(10,35,66,0.07);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .testi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-card blockquote { font-size: 0.92rem; line-height: 1.7; color: var(--text); font-style: italic; margin-bottom: 18px; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 600; color: white;
+  }
+  .testi-name { font-weight: 500; font-size: 0.85rem; color: var(--navy); }
+  .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── FORM ── */
+  .form-section {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    color: white;
+  }
+  .form-inner {
+    max-width: 640px; margin: 0 auto; text-align: center;
+  }
+  .form-inner .section-title { color: white; }
+  .form-inner .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 48px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-field {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: white; width: 100%; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-field::placeholder { color: rgba(255,255,255,0.5); }
+  .form-field:focus { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.15); }
+  .form-field.full { grid-column: 1 / -1; }
+  select.form-field option { color: var(--navy); background: white; }
+  .btn-submit {
+    width: 100%; background: white; color: var(--navy);
+    border: none; border-radius: 12px; padding: 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s; margin-top: 6px;
+  }
+  .btn-submit:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .form-note { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 14px; }
+
+  /* Success message */
+  .success-msg {
+    display: none; background: rgba(255,255,255,0.15); border-radius: 16px;
+    padding: 32px; text-align: center;
+  }
+  .success-msg.show { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+  .success-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .success-msg h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; color: white; margin-bottom: 8px; }
+  .success-msg p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 32px 40px;
+    font-size: 0.82rem; line-height: 1.6;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid rgba(10,35,66,0.08); margin: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+    .hero p { margin: 0 auto 36px; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { margin-top: 20px; }
+    .features-grid, .steps, .testimonials-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.full { grid-column: 1; }
+    nav { padding: 0 20px; }
+    .section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.53 1.24 4.77 3.14 6.17L7 21h10l-1.14-5.83A7.003 7.003 0 0 0 19 9c0-3.87-3.13-7-7-7zm1 13h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+    </div>
+    Medi<span>Guía</span>
+  </div>
+  <a href="#registro" class="nav-cta">Registrarme gratis</a>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--warm-white);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Aplicación móvil · Salud adulto mayor
+      </div>
+      <h1>El asistente que <em>nunca olvida</em> tus medicamentos</h1>
+      <p>MediGuía te recuerda cuándo tomar cada medicamento, lleva el historial de tu tratamiento y mantiene informado a tu familiar cuidador. Simple, confiable y diseñado para ti.</p>
+      <div class="hero-actions">
+        <a href="#registro" class="btn-primary">
+          ✦ Quiero ser de los primeros
+        </a>
+        <a href="#como-funciona" class="btn-secondary">
+          Ver cómo funciona →
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow-ring"></div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <div class="phone-top-label">MediGuía · Hoy</div>
+              <h3>Buenos días, María 👋</h3>
+              <div class="phone-date">Lunes, 5 de mayo</div>
+            </div>
+            <div class="phone-body">
+              <div class="pill-card">
+                <div class="pill-icon" style="background:#E8F5F0;">💊</div>
+                <div class="pill-info">
+                  <div class="pill-name">Enalapril 10 mg</div>
+                  <div class="pill-time">✓ Tomado · 8:00 a.m.</div>
+                </div>
+                <div class="pill-check done">✓</div>
+              </div>
+              <div class="pill-card">
+                <div class="pill-icon" style="background:#E8F4F8;">💉</div>
+                <div class="pill-info">
+                  <div class="pill-name">Metformina 500 mg</div>
+                  <div class="pill-time">⏰ Pendiente · 12:00 p.m.</div>
+                </div>
+                <div class="pill-check pending">!</div>
+              </div>
+              <div class="pill-card">
+                <div class="pill-icon" style="background:#FFF3E0;">🌿</div>
+                <div class="pill-info">
+                  <div class="pill-name">Aspirina 100 mg</div>
+                  <div class="pill-time">⏰ Pendiente · 8:00 p.m.</div>
+                </div>
+                <div class="pill-check pending">!</div>
+              </div>
+              <div class="phone-progress">
+                <div class="progress-label">Adherencia hoy: 1 de 3 tomas</div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-bubble top">
+          <div class="stat-num">94%</div>
+          <div class="stat-lbl">adherencia promedio</div>
+        </div>
+        <div class="stat-bubble bottom">
+          <div class="stat-num">5 seg</div>
+          <div class="stat-lbl">para confirmar una toma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section class="section features-bg">
+  <div class="section-inner">
+    <div class="section-tag">Características principales</div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="section-title">Todo lo que necesitas<br>en un solo lugar</div>
+      </div>
+      <p class="section-sub">Diseñado con y para adultos mayores. Letra grande, botones amplios y navegación intuitiva.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">⏰</div>
+        <h3>Recordatorios inteligentes</h3>
+        <p>Alertas sonoras y visuales personalizadas para cada medicamento, con confirmación de toma en un solo toque.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Historial de adherencia</h3>
+        <p>Registro automático de cada toma completada o perdida, con reportes semanales que puedes compartir con tu médico.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👨‍👩‍👧</div>
+        <h3>Alerta al cuidador</h3>
+        <p>Notificación automática al familiar cuidador cuando se omite una dosis, sin que el adulto mayor tenga que hacer nada.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📋</div>
+        <h3>Perfil médico completo</h3>
+        <p>Guarda la lista de medicamentos, dosis, horarios, alergias y el contacto de tu médico, todo en un lugar seguro.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <h3>Información del medicamento</h3>
+        <p>Consulta para qué sirve cada medicamento y sus efectos secundarios en lenguaje sencillo, sin términos técnicos.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📷</div>
+        <h3>Registro por foto (próximo)</h3>
+        <p>Fotografía tu fórmula médica y MediGuía registrará automáticamente todos tus medicamentos con inteligencia artificial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="como-funciona">
+  <div class="section-inner">
+    <div class="section-tag">¿Cómo funciona?</div>
+    <div class="section-title">Listo en 3 minutos</div>
+    <p class="section-sub">No necesitas conocimientos de tecnología. Si sabes tomar una foto, puedes usar MediGuía.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Descarga la app</h4>
+        <p>Disponible para Android e iOS. Descarga gratuita desde la tienda de aplicaciones.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Ingresa tus medicamentos</h4>
+        <p>Escribe el nombre o fotografía tu fórmula médica. MediGuía registra todo automáticamente.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Configura tus horarios</h4>
+        <p>Establece la hora de cada toma y el tipo de alerta que prefieres: sonido, vibración o notificación visual.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>¡Nunca más olvidarás!</h4>
+        <p>MediGuía te recuerda a tiempo, registra cada toma y mantiene a tu familia tranquila.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background: var(--soft-blue);">
+  <div class="section-inner">
+    <div class="section-tag">Lo que dicen nuestros usuarios</div>
+    <div class="section-title">Testimonios</div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Tengo 71 años y siete medicamentos distintos. Antes siempre olvidaba el de las doce. Desde que uso MediGuía, mi médico dice que mis resultados han mejorado mucho."</blockquote>
+        <div class="testi-author">
+          <div class="avatar" style="background: var(--teal);">MC</div>
+          <div>
+            <div class="testi-name">María del Carmen P.</div>
+            <div class="testi-role">Corozal, Sucre · 71 años</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Como hija, estaba muy preocupada por los medicamentos de mi papá cuando no estoy en casa. La alerta al cuidador me da una tranquilidad enorme. La recomiendo a todas las familias."</blockquote>
+        <div class="testi-author">
+          <div class="avatar" style="background: var(--gold);">RE</div>
+          <div>
+            <div class="testi-name">Rosa Elvira G.</div>
+            <div class="testi-role">Cuidadora · Corozal, Sucre</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <blockquote>"La aplicación es muy fácil. Los botones son grandes y las letras se leen bien. Me gustaría que también guardara el número del médico para llamar rápido en emergencias."</blockquote>
+        <div class="testi-author">
+          <div class="avatar" style="background: var(--navy);">JC</div>
+          <div>
+            <div class="testi-name">Julio César M.</div>
+            <div class="testi-role">Sincelejo, Sucre · 72 años</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRO -->
+<section class="section form-section" id="registro">
+  <div class="section-inner">
+    <div class="form-inner">
+      <div class="section-tag" style="color: rgba(255,255,255,0.7);">Acceso anticipado gratuito</div>
+      <div class="section-title">Quiero ser de los<br>primeros en probarla</div>
+      <p class="section-sub">MediGuía está en fase final de desarrollo. Regístrate hoy y serás de las primeras personas en acceder cuando lancemos.</p>
+
+      <form id="regForm">
+        <div class="form-grid">
+          <input type="text" class="form-field" placeholder="Tu nombre completo" required>
+          <input type="number" class="form-field" placeholder="Tu edad" min="18" max="120">
+          <input type="email" class="form-field full" placeholder="Tu correo electrónico" required>
+          <select class="form-field full">
+            <option value="" disabled selected>¿Para quién es la app?</option>
+            <option>Para mí (soy adulto mayor)</option>
+            <option>Para mi familiar (soy cuidador/a)</option>
+            <option>Para mi paciente (soy profesional de salud)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">✦ Reservar mi lugar gratis</button>
+        <p class="form-note">🔒 Sin spam. Tus datos son privados y seguros. Puedes cancelar cuando quieras.</p>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">🎉</div>
+        <h3>¡Registro exitoso!</h3>
+        <p>Gracias por unirte a MediGuía. Te avisaremos por correo en cuanto la aplicación esté disponible. Mientras tanto, cuídate mucho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>MediGuía</strong> – Asistente Inteligente de Salud para Adultos Mayores</p>
+  <p style="margin-top:8px;">Proyecto de emprendimiento desarrollado en el marco del curso <strong>Emprendimiento de Base Tecnológica (202016906)</strong></p>
+  <p style="margin-top:4px;">Universidad Nacional Abierta y a Distancia – UNAD · Corozal, Sucre, Colombia · 2026</p>
+</footer>
+
+<script>
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  });
+
+  // Subtle entrance animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feat-card, .step, .testi-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
